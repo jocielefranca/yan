@@ -13,24 +13,44 @@
 
         @page {
             size: A4;
-            margin: 0;
+            margin: 15mm;
         }
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.3;
+            line-height: 1.5;
             color: #333;
-            width: 210mm;
-            height: 297mm;
-            margin: 0;
-            padding: 0;
             background: white;
-            overflow: hidden;
+            min-height: 100vh;
+        }
+
+        .no-print {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .export-btn {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .export-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
         }
 
         .container {
             width: 100%;
-            height: 100%;
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
         }
@@ -38,7 +58,7 @@
         .header {
             background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 50%, #3b82f6 100%);
             color: white;
-            padding: 15px 20px;
+            padding: 35px 40px;
             flex-shrink: 0;
             position: relative;
             overflow: hidden;
@@ -52,6 +72,12 @@
             width: 200%;
             height: 200%;
             background: radial-gradient(circle, rgba(59, 130, 246, 0.2) 0%, transparent 70%);
+            animation: float 8s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(180deg); }
         }
 
         .header-content {
@@ -59,18 +85,18 @@
             z-index: 2;
             display: flex;
             align-items: center;
-            gap: 20px;
+            gap: 25px;
         }
 
         .profile-circle {
-            width: 45px;
-            height: 45px;
+            width: 70px;
+            height: 70px;
             border-radius: 50%;
-            border: 2px solid rgba(255, 255, 255, 0.9);
+            border: 3px solid rgba(255, 255, 255, 0.9);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 18px;
+            font-size: 28px;
             font-weight: bold;
             background: rgba(255, 255, 255, 0.1);
             backdrop-filter: blur(10px);
@@ -82,113 +108,121 @@
         }
 
         .name {
-            font-size: 1.8rem;
+            font-size: 2.8rem;
             font-weight: 700;
-            margin-bottom: 8px;
+            margin-bottom: 15px;
             text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
         }
 
         .contact-info {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 4px;
-            font-size: 0.75rem;
+            gap: 10px;
+            font-size: 0.95rem;
         }
 
         .contact-item {
             display: flex;
             align-items: center;
             background: rgba(255, 255, 255, 0.1);
-            padding: 3px 8px;
-            border-radius: 6px;
+            padding: 8px 12px;
+            border-radius: 8px;
             backdrop-filter: blur(5px);
         }
 
         .contact-item::before {
             content: '•';
-            margin-right: 6px;
+            margin-right: 8px;
             color: #60a5fa;
         }
 
         .content {
             flex: 1;
-            padding: 15px 20px;
-            overflow: hidden;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
 
         .section {
-            margin-bottom: 12px;
+            margin-bottom: 35px;
         }
 
         .section-title {
             color: #1e3a8a;
-            font-size: 1rem;
+            font-size: 1.4rem;
             font-weight: 700;
-            margin-bottom: 8px;
-            padding-bottom: 4px;
-            border-bottom: 2px solid #3b82f6;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #3b82f6;
             position: relative;
         }
 
         .section-title::after {
             content: '';
             position: absolute;
-            bottom: -2px;
+            bottom: -3px;
             left: 0;
-            width: 30px;
-            height: 2px;
+            width: 50px;
+            height: 3px;
             background: #60a5fa;
         }
 
         .resume-text {
             background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
-            padding: 12px;
-            border-radius: 8px;
-            border-left: 4px solid #3b82f6;
-            font-size: 0.8rem;
-            line-height: 1.4;
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #3b82f6;
+            font-size: 1.1rem;
+            line-height: 1.7;
             color: #1e3a8a;
-            box-shadow: 0 2px 6px rgba(59, 130, 246, 0.1);
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.1);
         }
 
         .job {
             background: #f8fafc;
-            border-radius: 8px;
-            padding: 12px;
-            margin-bottom: 8px;
-            border-left: 4px solid #3b82f6;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-left: 5px solid #3b82f6;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .job:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.15);
         }
 
         .job-header {
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
-            margin-bottom: 6px;
+            margin-bottom: 15px;
             flex-wrap: wrap;
-            gap: 6px;
+            gap: 10px;
         }
 
         .job-title {
             color: #1e3a8a;
-            font-size: 0.9rem;
+            font-size: 1.2rem;
             font-weight: 700;
         }
 
         .job-period {
             background: linear-gradient(135deg, #3b82f6, #2563eb);
             color: white;
-            padding: 2px 8px;
-            border-radius: 12px;
-            font-size: 0.7rem;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.9rem;
             font-weight: 600;
         }
 
         .job-company {
             color: #475569;
             font-weight: 600;
-            margin-bottom: 6px;
-            font-size: 0.8rem;
+            margin-bottom: 15px;
+            font-size: 1rem;
         }
 
         .job-duties {
@@ -198,11 +232,11 @@
 
         .job-duties li {
             position: relative;
-            padding-left: 15px;
-            margin-bottom: 4px;
+            padding-left: 25px;
+            margin-bottom: 12px;
             color: #374151;
-            line-height: 1.3;
-            font-size: 0.75rem;
+            line-height: 1.6;
+            font-size: 0.95rem;
         }
 
         .job-duties li::before {
@@ -212,116 +246,163 @@
             top: 0;
             color: #3b82f6;
             font-weight: bold;
+            font-size: 1.1rem;
         }
 
         .education {
             background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
-            border-radius: 8px;
-            padding: 12px;
-            border-left: 4px solid #0ea5e9;
-            box-shadow: 0 2px 6px rgba(14, 165, 233, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            border-left: 5px solid #0ea5e9;
+            box-shadow: 0 5px 15px rgba(14, 165, 233, 0.1);
         }
 
         .education-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 6px;
+            margin-bottom: 10px;
             flex-wrap: wrap;
-            gap: 6px;
+            gap: 10px;
         }
 
         .education-degree {
             color: #0c4a6e;
             font-weight: 700;
-            font-size: 0.9rem;
+            font-size: 1.2rem;
         }
 
         .education-period {
             background: linear-gradient(135deg, #0ea5e9, #0284c7);
             color: white;
-            padding: 2px 6px;
-            border-radius: 10px;
-            font-size: 0.7rem;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 0.85rem;
             font-weight: 600;
         }
 
         .education-school {
             color: #475569;
             font-weight: 600;
-            font-size: 0.8rem;
+            font-size: 1rem;
         }
 
         .skills-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 6px;
+            gap: 15px;
         }
 
         .skill-item {
             background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
-            padding: 6px 10px;
-            border-radius: 6px;
-            border-left: 3px solid #3b82f6;
+            padding: 15px 20px;
+            border-radius: 12px;
+            border-left: 4px solid #3b82f6;
             color: #1e3a8a;
             font-weight: 500;
-            font-size: 0.7rem;
+            font-size: 0.9rem;
             position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .skill-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.2);
         }
 
         .skill-item::before {
             content: '✓';
             position: absolute;
-            left: -8px;
+            left: -12px;
             top: 50%;
             transform: translateY(-50%);
             background: #3b82f6;
             color: white;
-            width: 14px;
-            height: 14px;
+            width: 20px;
+            height: 20px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 9px;
+            font-size: 12px;
             font-weight: bold;
         }
 
         .certifications {
             display: grid;
             grid-template-columns: repeat(1, 1fr);
-            gap: 6px;
+            gap: 15px;
         }
 
         .cert-item {
             background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
-            padding: 8px 12px;
-            border-radius: 6px;
-            border-left: 3px solid #22c55e;
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid #22c55e;
             color: #166534;
             font-weight: 600;
-            font-size: 0.75rem;
+            font-size: 1rem;
             position: relative;
-            box-shadow: 0 1px 4px rgba(34, 197, 94, 0.1);
+            box-shadow: 0 3px 10px rgba(34, 197, 94, 0.1);
         }
 
         .cert-item::before {
             content: '🏆';
             position: absolute;
-            top: 6px;
-            right: 10px;
-            font-size: 14px;
+            top: 15px;
+            right: 15px;
+            font-size: 20px;
         }
 
         @media print {
+            .no-print {
+                display: none !important;
+            }
+            
             body {
                 -webkit-print-color-adjust: exact;
                 print-color-adjust: exact;
+            }
+            
+            .container {
+                min-height: auto;
+            }
+            
+            .content {
+                justify-content: flex-start;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 25px 20px;
+            }
+            
+            .name {
+                font-size: 2.2rem;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            .contact-info {
+                grid-template-columns: 1fr;
+            }
+            
+            .content {
+                padding: 25px 20px;
             }
         }
     </style>
 </head>
 <body>
+    <div class="no-print">
+        <button class="export-btn" onclick="exportToPDF()">📄 Exportar para PDF</button>
+    </div>
+
     <div class="container">
         <div class="header">
             <div class="header-content">
@@ -331,7 +412,7 @@
                     <div class="contact-info">
                         <div class="contact-item">victor.yan37@gmail.com</div>
                         <div class="contact-item">(31) 99114-4950</div>
-                        <div class="contact-item">Rua Augusto Moreira, 713, BH, MG</div>
+                        <div class="contact-item">Rua Augusto Moreira, 713, Belo Horizonte, MG 31555100</div>
                         <div class="contact-item">Habilitação: Categoria B</div>
                     </div>
                 </div>
@@ -373,7 +454,7 @@
                         <li>Planejamento de estratégias para as rotinas administrativas, condução de reuniões e criação da escala de colaboradores, assumindo a liderança das ações necessárias.</li>
                         <li>Gestão dos indicadores financeiros, criando estratégias para redução de custos sem perda da qualidade dos serviços.</li>
                         <li>Captação, seleção, treinamento, avaliação e retenção de talentos na área administrativo-financeira, contribuindo para a formação de uma equipe de alta performance.</li>
-                        <li>Implantação de condições materiais e humanas para o trabalho da equipe, incluindo realização ou delegação de tarefas como instalação de equipamentos, administração de materiais e inspeção dos itens de segurança.</li>
+                        <li>Implantação de condições materiais e humanas para o trabalho da equipe, incluindo realização ou delegação de tarefas como instalação de equipamentos, administração de materiais e inspeção dos itens de segurança, viabilizando a execução das atividades.</li>
                     </ul>
                 </div>
             </div>
@@ -392,16 +473,16 @@
             <div class="section">
                 <h2 class="section-title">HABILIDADES E COMPETÊNCIAS</h2>
                 <div class="skills-grid">
-                    <div class="skill-item">Capacidade de argumentação e negociação</div>
-                    <div class="skill-item">Empatia e bom trato pessoal</div>
-                    <div class="skill-item">Comprometimento com metas da equipe</div>
-                    <div class="skill-item">WhatsApp e plataformas digitais</div>
-                    <div class="skill-item">Bom relacionamento interpessoal</div>
-                    <div class="skill-item">Perfil de liderança e gestão</div>
+                    <div class="skill-item">Capacidade de argumentação e negociação com o cliente</div>
+                    <div class="skill-item">Empatia e bom trato pessoal para atendimento ao público</div>
+                    <div class="skill-item">Comprometimento com as metas da equipe</div>
+                    <div class="skill-item">Habilidade com WhatsApp e plataformas de atendimento digital</div>
+                    <div class="skill-item">Bom relacionamento com equipes e clientes</div>
+                    <div class="skill-item">Perfil de liderança para auxiliar na gestão da equipe</div>
                     <div class="skill-item">Conhecimentos básicos de marketing</div>
-                    <div class="skill-item">Pacote Office intermediário</div>
-                    <div class="skill-item">Resolução de problemas empresariais</div>
-                    <div class="skill-item">Habilidades organizacionais</div>
+                    <div class="skill-item">Conhecimento intermediário no Pacote Office</div>
+                    <div class="skill-item">Resolução de problemas dentro das regras da empresa</div>
+                    <div class="skill-item">Habilidades organizacionais e de liderança</div>
                 </div>
             </div>
 
@@ -414,5 +495,31 @@
             </div>
         </div>
     </div>
+
+    <script>
+        function exportToPDF() {
+            // Remove o botão temporariamente
+            const button = document.querySelector('.no-print');
+            button.style.display = 'none';
+            
+            // Aguarda um momento para garantir que o botão seja ocultado
+            setTimeout(() => {
+                window.print();
+                
+                // Restaura o botão após a impressão
+                setTimeout(() => {
+                    button.style.display = 'block';
+                }, 1000);
+            }, 100);
+        }
+
+        // Adiciona atalho de teclado Ctrl+P
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.key === 'p') {
+                e.preventDefault();
+                exportToPDF();
+            }
+        });
+    </script>
 </body>
 </html>
